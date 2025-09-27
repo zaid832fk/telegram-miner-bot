@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب جديد</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f6; color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background-color: #ffffff; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+        input[type="text"], input[type="email"], input[type="password"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; transition: border-color 0.3s; }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus { border-color: #3498db; outline: none; }
+        .btn { background-color: #3498db; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; font-weight: 600; transition: background-color 0.3s; }
+        .btn:hover { background-color: #2980b9; }
+        .login-link { text-align: center; margin-top: 20px; }
+        .login-link a { color: #3498db; text-decoration: none; font-weight: 600; }
+        .error-message { background-color: #e74c3c; color: white; padding: 10px; border-radius: 5px; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>إنشاء حساب جديد</h1>
+
+        <!-- Display error message if registration fails -->
+        <div th:if="${errorMessage}" class="error-message" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل:</label>
+                <input type="text" id="fullName" th:field="*{fullName}" required autofocus="autofocus" />
+            </div>
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني:</label>
+                <input type="email" id="email" th:field="*{email}" required />
+            </div>
+            <div class="form-group">
+                <label for="phoneNumber">رقم الهاتف (اختياري):</label>
+                <input type="text" id="phoneNumber" th:field="*{phoneNumber}" />
+            </div>
+            <div class="form-group">
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" th:field="*{password}" required />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn">إنشاء الحساب</button>
+            </div>
+        </form>
+        <div class="login-link">
+            <p>لديك حساب بالفعل؟ <a th:href="@{/login}">سجل الدخول</a></p>
+        </div>
+    </div>
+</body>
+</html>
