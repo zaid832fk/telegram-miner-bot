@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>الملف الشخصي</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
+        .navbar { background-color: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 0 40px; display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .navbar-brand { font-size: 24px; font-weight: 700; color: #3498db; text-decoration: none; }
+        .navbar-menu a { color: #555; text-decoration: none; font-weight: 600; margin-left: 20px; transition: color 0.3s; }
+        .navbar-menu a:hover { color: #3498db; }
+        .logout-btn { background-color: #e74c3c; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: 600; transition: background-color 0.3s; }
+        .logout-btn:hover { background-color: #c0392b; }
+        .container { display: flex; justify-content: center; padding-top: 50px; }
+        .profile-card { background-color: #ffffff; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #555; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; background-color: #ecf0f1; }
+        input.editable { background-color: #fff; cursor: text; }
+        input[readonly] { cursor: not-allowed; }
+        .btn { background-color: #3498db; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; font-weight: 600; transition: background-color 0.3s; }
+        .btn:hover { background-color: #2980b9; }
+        .success-message { background-color: #2ecc71; color: white; padding: 10px; border-radius: 5px; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a th:href="@{/}" class="navbar-brand">منصة الفيديو</a>
+        <div class="navbar-menu">
+            <div sec:authorize="isAuthenticated()">
+                <a th:href="@{/profile}">ملفي الشخصي</a>
+                <form th:action="@{/logout}" method="post" style="display: inline; margin-left: 20px;">
+                    <button type="submit" class="logout-btn">تسجيل الخروج</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-card">
+            <h1>الملف الشخصي</h1>
+
+            <div th:if="${successMessage}" class="success-message" th:text="${successMessage}"></div>
+
+            <form th:action="@{/profile/update}" th:object="${user}" method="post">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني (غير قابل للتعديل):</label>
+                    <input type="email" id="email" th:field="*{email}" readonly />
+                </div>
+                <div class="form-group">
+                    <label for="fullName">الاسم الكامل:</label>
+                    <input type="text" id="fullName" th:field="*{fullName}" class="editable" required />
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">رقم الهاتف:</label>
+                    <input type="text" id="phoneNumber" th:field="*{phoneNumber}" class="editable" />
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">تحديث البيانات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
